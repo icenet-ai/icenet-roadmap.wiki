@@ -12,9 +12,9 @@ As such, the execution environment needs to remain as portable and supportable a
 
 **Currently the IceNet2 code is private, please ask Tom Andersson for access if required.**
 
-The original IceNet procedure[2] worked on the following high level principle:
+The original [IceNet procedure][2] worked on the following high level principle:
 
-1. Source data, project and preprocess the variety of SIC[3]/reanalysis[4]/simulation[5]/forecast[6] data, involving some cross dataset processing
+1. Source data, project and preprocess the variety of [SIC][3]/[reanalysis][4]/[simulation][5]/[forecast][6] data, involving some cross dataset processing
 1. Create necessary data store for full dataset
 1. Pre-train with simluation data (CMIP6 MRI-ESM2.0/EC-Earth3 ensembles 1850-2100)
 1. Fine-tune train/calibrate with observational data (SIC/ERA5 reanalysis data 1979-2011)
