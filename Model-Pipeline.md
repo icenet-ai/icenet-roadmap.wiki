@@ -51,8 +51,7 @@ The IceNet2 code requires some level of refactoring from the original research c
 
 #### Output
 
-The aim is to output both a mean and standard deviation for the sea ice concentration at each grid cell and lead time. So the dimensions of the NetCDF might be: time, y, x, quantity, where quantity is 'mean' or 'std'.
-WIP
+The aim is to output both a mean and standard deviation for the sea ice concentration at each grid cell and lead time. The NetCDF will be CF compliant with the following dimensions: leadtime, y, x, quantities, where the quantities will be a set containing 'mean' and 'std', in the first instance.
 
 
 ### Packaging
