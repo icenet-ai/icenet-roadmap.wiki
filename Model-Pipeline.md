@@ -31,19 +31,23 @@ To do this I will use some [common strategies][8] found in [SRE-style roles][9] 
 
 #### Resultant design requirements
 
-* The pipeline implementation is to be distinct from the model code - infrastructure and processing will live in different repositories and be distinctly packaged. This will allow the pipeline to be adapted for use with other models looking forward
-* CI/CD workflows are defined for keeping track of packages deployed and facilitate ease of failover/deployment
-* Monitoring and supportability are critical and will be specified 
-* To avoid vendor lock-in we only entertain strict dependencies, to ensure future portability and reproducability
-* The pipeline will facilitate blue-green deployment for staging and consider the practicality of ongoing research usage
-* Each model-run environment needs to be capable of running an ensemble of models, with local post processing prior to egress (if desired)
+* The implementation of the execution environment is to be distinct from the model code - infrastructure provisioning code and model code will live in different repositories and be distinctly packaged. This will allow the pipeline to be adapted for use with other models looking forward.
+* CI/CD workflows are defined for keeping track of packages deployed and facilitate ease of failover/deployment.
+* Monitoring and supportability are critical and will be specified.
+* To avoid vendor lock-in we only entertain strict dependencies, to ensure future portability and reproducability.
+* The pipeline will facilitate blue-green deployment for staging and consider the practicality of ongoing research usage.
+* Each model-run environment needs to be capable of running an ensemble of models, with local post processing prior to egress (if desired).
+* The intention is that the processing chain can be easily invoked by support staff and monitored as required. As such, any stage of the workflow should be subject to documented manual intervention.
 
-### Refactoring
+### Conceptual Design
+
+![Pipeline overview](https://github.com/alan-turing-institute/IceNet-Project/wiki/Pipeline%20Layout.png)
 
 The IceNet2 code requires some level of refactoring from the original research codebase to distinctly separate the tasks out. 
 
-#### Input
 
+
+#### Input
 
 #### Output
 
