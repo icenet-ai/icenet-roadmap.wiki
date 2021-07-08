@@ -23,24 +23,31 @@ The original [IceNet procedure][2] worked on the following high level principle:
 
 The training took place with an ensemble of variantly initialised models and the [published code will be made available here.][7] This is a very standard ML pipeline to consider.
 
-#### The importance of the above
+#### IceNet influence on IceNet2
 
 The process listed above will be largely the same for IceNet2, with some alterations to process, train and predict based purely on daily data. Thankfully, much of the work for this is already done, but we look to refactor the existing research code to facilitate ongoing operational predictions, transferred retraining with up-to-date sources and research activities that can be easily adopted into the pipeline. 
 
 To do this I will use some [common strategies][8] found in [SRE-style roles][9] as the foundation for ongoing continual improvements to the model. Though this thinking is commonly used in commercial and business deployments, these tactics are not in any way pinned to such areas and are definitely required to produce a maintainable, flexible pipeline that can support applications and services into the future. 
 
-With this in mind, I here list some requirements:
+#### Resultant design requirements
 
 * The pipeline implementation is to be distinct from the model code - infrastructure and processing will live in different repositories and be distinctly packaged. This will allow the pipeline to be adapted for use with other models looking forward
 * CI/CD workflows are defined for keeping track of packages deployed and facilitate ease of failover/deployment
 * Monitoring and supportability are critical and will be specified 
 * To avoid vendor lock-in we only entertain strict dependencies, to ensure future portability and reproducability
 * The pipeline will facilitate blue-green deployment for staging and consider the practicality of ongoing research usage
+* Each model-run environment needs to be capable of running an ensemble of models, with local post processing prior to egress (if desired)
 
 ### Refactoring
 
 The IceNet2 code requires some level of refactoring from the original research codebase to distinctly separate the tasks out. 
 
+#### Input
+
+
+#### Output
+
+The aim is to output both a mean and standard deviation for the sea ice concentration at each grid cell and lead time. So the dimensions of the NetCDF might be: time, y, x, quantity, where quantity is 'mean' or 'std'.
 WIP
 
 
