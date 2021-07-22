@@ -45,24 +45,51 @@ To do this I will use some [common strategies][8] found in [SRE-style roles][9] 
 
 The IceNet2 code requires some level of refactoring from the original research codebase to distinctly separate the tasks out. 
 
+#### Pipeline Description
 
+The pipeline above is roughly split into three segments of functionality: input, model and output.  
 
-#### Input
+##### Input Phase
 
-#### Output
+The inputs being consumed will evaluated each day, so therefore a mechanism for either (a) event-driven subscription or, more likely, (b) polling of the remote API(s) to draw out data needs to be maintained and invoked automatically when new data is available, in part or in full. Depositing of this new data in the source data store will make it available to any subsequent runs that take place (though it is not necessarily in scope to connect these activities through automation in the first instance, this should not be hampered by design if it is to take place in the future.)
 
-The aim is to output both a mean and standard deviation for the sea ice concentration at each grid cell and lead time. The NetCDF will be CF compliant with the following dimensions: leadtime, y, x, quantities, where the quantities will be a set containing 'mean' and 'std', in the first instance.
+The plan is to use ECMWF real time products for the input, though [there are also publicly available][10] 5-day reanalyses data available in the meantime.
 
+##### Operations Phase
+
+This is composed of the Icenet2 Ephemeral Ensemble Environments, as labelled in the diagram above, and the pipeline operations that will bind together the acyclic operation. 
+
+The former environment will be encapsulated by a semantically versioned package built from the [IceNet][1] codebase. This will be packaged via github actions and pushed out via a repo host (e.g. PyPI). Doing this allows environments to be running differing versions of packages which supports research/alpha testing/non-production data streams to be run alongside the staging/production environment, based on the distribution of updated packages. 
+
+The pipeline element of the operational phase (under the environment block) is a manual set of operations in the first instance. Implementation details to note are the use of code-based provisioning to deploy the environment in whole, which will be stored in the codebase. This will provision the necessary installation of the depedencies, packages and filesystem structure. By keeping this automated we can easily create environments in any infrastructure, with the acyclic operation of the full pipeline managed by any suitable workflow manager. 
+
+##### Output Phase
+
+The output will contain both a mean and standard deviation for the sea ice concentration at each grid cell and lead time. The NetCDF will be CF compliant with the following dimensions: leadtime, y, x, quantities, where the quantities will be a set containing 'mean' and 'std', in the first instance. As with the input, egress actions to external stores should respond to creation of forecasts in the results data store.
+
+Additional export postprocessing will also take place at this stage. 
 
 ### Packaging
 
+The IceNet2 model codebase will be pip packaged with dependencies as per best practice. We'll rely on direct github interaction for packaging and installation for the development phase but we will want this to be distributed through PyPI eventually. If you need more information on Python packaging and how to do it, [I seriously advise reading this guide][11].
+
 ### Execution 
 
+The IceNet codebase will be refactored to provide atomic [console entry points][12] for each action taken by the system. This saves time and effort in creating the necessary CLI entry points that can be leveraged by a workflow implementation, whilst ensuring the API for customisation is clear and consistent with the workflows.
+
 ### CI/CD Workflows
+
+TODO: will be completed for reference after refactor
 
 ## Operations and Support
 
 ### Source Repositories
+
+The IceNet2 codebases are still private, I'll discuss with Tom 
+
+[Private Github reference repository from Tom for IceNet2][1]
+[Private Github working repository for IceNet2][13]
+[IceNet2 Pipeline repository][14]
 
 [1]: https://github.com/tom-andersson/icenet2
 [2]: https://doi.org/10.31223/X5430P
@@ -73,3 +100,8 @@ The aim is to output both a mean and standard deviation for the sea ice concentr
 [7]: https://github.com/tom-andersson/icenet-paper
 [8]: https://blog.christianposta.com/deploy/blue-green-deployments-a-b-testing-and-canary-releases/
 [9]: https://www.oreilly.com/content/a-brief-guide-to-running-ml-systems-in-production/
+[10]: https://cds.climate.copernicus.eu/cdsapp#!/dataset/reanalysis-era5-single-levels
+[11]: https://packaging.python.org/
+[12]: https://packaging.python.org/guides/distributing-packages-using-setuptools/?highlight=console_scripts#console-scripts
+[13]: https://github.com/JimCircadian/icenet2
+[14]: https://github.com/antarctica/IceNet-Pipeline
