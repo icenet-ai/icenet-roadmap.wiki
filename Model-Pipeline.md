@@ -85,11 +85,11 @@ TODO: will be completed for reference after refactor
 
 ### Source Repositories
 
-The IceNet2 codebases are still private, I'll discuss with Tom 
+The IceNet2 codebases are still private, I'll discuss with Tom what the eventual position will be on the model code. The input/output segments will likely become independent tools in the long run as well.
 
-[Private Github reference repository from Tom for IceNet2][1]
-[Private Github working repository for IceNet2][13]
-[IceNet2 Pipeline repository][14]
+* [Private Github reference repository from Tom for IceNet2][1]
+* [Private Github working repository for IceNet2][13]
+* [IceNet2 Pipeline repository][14]
 
 [1]: https://github.com/tom-andersson/icenet2
 [2]: https://doi.org/10.31223/X5430P
