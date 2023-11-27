@@ -41,7 +41,8 @@ To do this I will use some [common strategies][8] found in [SRE-style roles][9] 
 
 ### Conceptual Design
 
-![Pipeline overview](https://github.com/alan-turing-institute/IceNet-Project/wiki/Pipeline%20Layout.png)
+![Pipeline overview](https://github.com/icenet-ai/icenet-project/assets/55503826/1b7d781e-e11c-4304-94c4-1daeee349d8f)
+
 
 The IceNet2 code requires some level of refactoring from the original research codebase to distinctly separate the tasks out. 
 
